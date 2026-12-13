@@ -1,0 +1,13 @@
+Lehrnetz mit drei Wegen: s = 0, t = 4; Weg 1 = Kanten 0, 1 (2 + 2), Weg 2 = Kanten 2, 3 (2 + 2), Weg 3 = Kanten 4, 5 (3 + 3); Verzögerung 10 je Kante
+L0 (ohne Angriff): 4
+L* ohne Härtung, verz, k = 0 bis 3: 4, 4, 6, 14
+L* ohne Härtung, entf, k = 0 bis 3: 4, 4, 6, ∞
+verz, k = 2, Einzelhärtungen e = 0 bis 5: L* = 6, 6, 6, 6, 6, 6
+verz, k = 2, 15 Härtungspaare: L* = 4 für (0, 1), (2, 3); L* = 6 für 13 Paare
+verz, k = 2, Gewinn des Optimums für h = 0 bis 4: 0, 0, 2, 2, 2
+Betweenness je Kante: 5/2, 5/2, 5/2, 5/2, 2, 2
+entf, k = 3 (verletzt k ≤ λ − 1 absichtlich), Optimum h = 1 bis 3: ∞, 4, 4
+entf, k = 3, h = 2: endlich für 3 von 15 Paaren; Zeilenerzeugung h = 2: 4
+HC = 0: L* nach Einzelhärtung e = 0 bis 5: 6, 6, 6, 6, 6, 6; ganzer Weg 1 gehärtet: 4
+HC = 1: L* nach Einzelhärtung e = 0 bis 5: 6, 6, 6, 6, 7, 7; ganzer Weg 1 gehärtet: 6
+HC = 3: L* nach Einzelhärtung e = 0 bis 5: 7, 7, 7, 7, 9, 9; ganzer Weg 1 gehärtet: 10
