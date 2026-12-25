@@ -176,10 +176,12 @@ def test_regeln_gesamt_nennt_die_vier_regeln_die_zufallsregel_und_die_konfigurat
     assert "Instanzsätze von 2 verschiedenen Konfigurationen" in text and "keine 2 unabhängigen Fälle" in text
 
 
-def test_grenzen_behaupten_keine_leichtigkeit_und_markieren_die_ungepruefte_literaturangabe():
+def test_grenzen_nennen_die_komplexitaet_nur_fuer_den_bewiesenen_fall():
     assert "aber nicht hier" not in V.GRENZEN_MARKDOWN
-    assert "Worst Case); auf diesen kleinen Netzen rechnet die Demo es exakt" in V.GRENZEN_MARKDOWN and "m ≤ 46, h ≤ 4, k ≤ 3" in V.GRENZEN_MARKDOWN
-    assert "Band und Seiten vor einer Veröffentlichung am Original prüfen" in V.MATH_LITERATUR
+    assert "Worst Case); auf diesen kleinen Netzen rechnet die Demo ihre Fassung exakt" in V.GRENZEN_MARKDOWN and "m ≤ 46, h ≤ 4, k ≤ 3" in V.GRENZEN_MARKDOWN
+    # Satz 4.1 gilt für gerichtete Netze und beliebige Angriffskosten; der Fall mit Einheitskosten auf beiden Seiten ist laut Ausblick offen
+    assert "**gerichteten** Netzen" in V.GRENZEN_MARKDOWN and "**beliebigen** Angriffskosten" in V.GRENZEN_MARKDOWN and "als offen" in V.GRENZEN_MARKDOWN
+    assert "oder Σ₃ᵖ" not in V.GRENZEN_MARKDOWN and "Zusammenfassung gelesen" not in V.MATH_LITERATUR and "prüfen" not in V.MATH_LITERATUR
 
 
 def test_modes_frozen_nennt_deutlich_nur_wenn_der_unterschied_ueber_der_streuung_liegt():

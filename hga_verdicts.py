@@ -305,12 +305,12 @@ GRENZEN_MARKDOWN = """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Gehärtete Kanten sind unangreifbar und kosten nichts extra.** | Mit Härtungskosten HC im Normalbetrieb schaden die Regeln B, S, A in einem Teil der Instanzen (Experiment 5); „Härten schadet nie“ gilt nur ohne diese Kosten. | – |
-| **Die Störung sieht die Härtung und rechnet ihren besten Angriff neu.** | Wird der Angriff vor der Härtung festgelegt und danach nicht neu optimiert, lautet die Frage anders; so verfährt laut Nachbaranalyse dieser Linie die Demo `haertung-demo` (Härten durch zusätzliche Kanten, Kennzahlen R, α\\*, β_c). | `haertung-demo`, `zusammenhang-verstaerken-demo` |
+| **Die Störung sieht die Härtung und rechnet ihren besten Angriff neu.** | Folgt die Störung einer festen Regel, statt den besten Angriff zu suchen, lautet die Frage anders; so bewertet die Demo `haertung-demo` (Härten durch zusätzliche oder umgehängte Kanten, Kennzahlen R, α\\*, β_c) die Härtung gegen Angriffsregeln, die auf dem gehärteten Netz neu angewendet werden. | `haertung-demo`, `zusammenhang-verstaerken-demo` |
 | **Ein Verkehrsteilnehmer fährt den kürzesten Weg; keine Überlastung.** | Ein Braess-Effekt (Härten verschlechtert das Gleichgewicht) braucht einen Fluss mit überlastungsabhängigen Kosten; das ist hier nicht modelliert und nicht gemessen. | – |
 | **Die Netze sind erfundene Gitter (4×4, 5×5) und ein Hub-Netz mit 46 Kanten, k ≤ 3, h ≤ 4.** | Größere Netze, andere Kostenspannen und k ≥ 4 sind nicht gemessen („nicht gemessen“ heißt nicht „kein Fall“). Die Zahlen gelten je Familie und sind mit denen anderer Demos nicht vergleichbar. | – |
 | **Entfernung trennt nie (k ≤ λ − 1).** | Ab k = λ kann die Störung Quelle und Senke trennen (L* = ∞); das Lehrnetz zeigt es bewusst. Ohne Super-Terminals ist λ klein, k wird dort begrenzt. | – |
 | **Das Optimum ist exakt (Aufzählung, Zeilenerzeugung).** | Die Zeilenerzeugung nutzt `scipy.optimize.milp` (HiGHS, `mip_rel_gap = 0`); der Status 0 ist kein Beweis, darum bricht jeder andere Status ab, und die Tests vergleichen mit der Aufzählung. Gemessen nur bis h = 4, k = 3. | – |
-| **Das Problem ist laut Literatur schwer (Worst Case); auf diesen kleinen Netzen rechnet die Demo es exakt.** | Gemessen sind nur kleine Netze (m ≤ 46, h ≤ 4, k ≤ 3). Dreiebenen-Spiele „Schützen – Angreifen – Betreiben“ sind für die Kürzeste-Wege-Interdiktion mit Härtung nach Boggio Tomasaz u. a. (Math. Oper. Res. 2026) Σ₂ᵖ- oder Σ₃ᵖ-vollständig, welche Klasse gilt, nennt die gelesene Zusammenfassung nicht. Das ist eine Worst-Case-Aussage; aus diesen Messungen lässt sie sich weder ablesen noch widerlegen. | – |
+| **Eine verwandte Fassung der Frage ist laut Literatur sehr schwer (Worst Case); auf diesen kleinen Netzen rechnet die Demo ihre Fassung exakt.** | Gemessen sind nur kleine Netze (m ≤ 46, h ≤ 4, k ≤ 3). Für kürzeste Wege mit Härtung auf **gerichteten** Netzen mit Härtungskosten 1 je Kante und **beliebigen** Angriffskosten ist die Frage nach Boggio Tomasaz u. a. (Math. Oper. Res. 2026, Satz 4.1) Σ₂ᵖ-vollständig. Der Fall dieser Demo (ungerichtet, Kosten 1 auf beiden Seiten) ist damit nicht entschieden; den Fall mit Einheitskosten auf beiden Seiten nennt der Ausblick der Arbeit als offen. | – |
 """
 
 MATH_INTRO = """
@@ -332,7 +332,7 @@ Die Formulierung ist vollständig bis auf die Wahl der Wege (jeder einfache Weg 
 """
 
 MATH_LITERATUR = """
-**Literatur** (Lesestufe: Zusammenfassung gelesen, nicht der Volltext). Das dreistufige Modell Verteidiger – Angreifer – Betreiber (defender-attacker-defender) für die Härtung von Infrastruktur stammt aus
-G. Brown, M. Carlyle, J. Salmerón, K. Wood: „Defending critical infrastructure“, Interfaces 36(6), 2006, S. 530–544. Zur Komplexität von Härtungs-Interdiktions-Spielen:
-A. Boggio Tomasaz, M. Carvalho, R. Cordone, P. Hosteins: „On the completeness of several fortification-interdiction games in the polynomial hierarchy“, Math. Oper. Res. 51(3), 2026, S. 2445–2467 (Band und Seiten vor einer Veröffentlichung am Original prüfen).
+**Literatur.** Das dreistufige Modell Verteidiger – Angreifer – Betreiber (defender-attacker-defender) für die Härtung von Infrastruktur beschreiben
+G. Brown, M. Carlyle, J. Salmerón, K. Wood: „Defending critical infrastructure“, Interfaces 36(6), 2006, S. 530–544 (im Volltext gelesen). Zur Komplexität von Härtungs-Interdiktions-Spielen:
+A. Boggio Tomasaz, M. Carvalho, R. Cordone, P. Hosteins: „On the completeness of several fortification-interdiction games in the polynomial hierarchy“, Math. Oper. Res. 51(3), 2026, S. 2445–2467 (gelesen in der frei verfügbaren Fassung arXiv:2406.01756v3, Einleitung, Abschnitt 4 und Ausblick).
 """
