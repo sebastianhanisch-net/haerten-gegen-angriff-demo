@@ -77,6 +77,17 @@ Weiter unten: **🔬 Experiment 1 bis 6**, **🚧 Wo die Annahmen enden** und de
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/haerten-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Sie dürfen nur wenige Straßen schützen. Eine geschützte Straße kann nicht mehr gestört werden. Danach wählt die Störung unter den übrigen Straßen die schlimmsten, und der Verkehr fährt den schnellsten Weg, der bleibt. Weil die Störung nach dem Schutz neu wählt, reicht es nicht, die Stellen zu sichern, die ohne Schutz getroffen würden: Oft gibt es eine gleich schlimme Ausweichmöglichkeit. Hier können Sie einfache Faustregeln mit dem besten Schutzplan vergleichen, an erfundenen Netzen. Gehärtete Straßen gelten als völlig sicher und kostenlos.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/haerten-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Härten gegen den besten Angriff", expanded=True):
     st.markdown(
         """
@@ -279,6 +290,25 @@ st.markdown(V.GRENZEN_MARKDOWN)
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/haerten-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** *Gegeben:* ein Straßennetz mit Quelle $s$, Senke $t$ und Längen $c_e$, die Budgets $h$ (Härtung) und $k$ (Störung). *Gesucht:* die Härtung $H$, nach der der kürzeste Weg auch beim schlimmsten Angriff möglichst kurz bleibt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $E_R$, $e$ | Straßen, die gestört und gehärtet werden können; eine Straße |
+| $c_e$, $d_e$ | Länge der Straße $e$ und ihre Verzögerung bei Störung |
+| $H$, $h$ | Härtung des Verteidigers und ihr Budget ($\lvert H \rvert \le h$) |
+| $X$, $k$ | Angriff der Störung auf nicht gehärtete Straßen und sein Budget ($\lvert X \rvert \le k$) |
+| $P$, $\ell_X(P)$ | Weg von $s$ nach $t$ und seine Länge unter dem Angriff $X$ |
+| $L^*(H)$, $L^*(\emptyset)$ | Länge nach dem besten Angriff, mit Härtung $H$ und ohne Härtung |
+| $z_e$, $\theta$, $f^X_e$, $y^X_e$ | Master der Zeilenerzeugung: Härtung ja/nein, Schranke, Fluss und Hilfsgröße je Angriff $X$ |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/haerten-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(V.MATH_INTRO)
     st.markdown("**Zielgröße.** Der Verteidiger wählt eine Härtung, die Störung einen Angriff, der Verkehr einen Weg (min-max-min):")
     st.latex(r"\min_{H \subseteq E_R,\ |H| \le h}\ \ L^*(H), \qquad L^*(H) = \max_{X \subseteq E_R \setminus H,\ |X| \le k}\ \ \min_{P \in \mathcal{P}_{st}}\ \ \ell_X(P)")
